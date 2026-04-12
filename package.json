@@ -1,15 +1,23 @@
 {
   "name": "node-js-_express",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node app.js",
+    "watch": "nodemon --ext *"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "express": "^5.2.1"
+    "connect-livereload": "^0.6.1",
+    "ejs": "^5.0.1",
+    "express": "^5.2.1",
+    "livereload": "^0.10.3",
+    "mongoose": "^9.4.1",
+    "nodemon": "^3.1.14"
   }
+
 }
+
