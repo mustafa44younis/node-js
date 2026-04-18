@@ -1,13 +1,25 @@
 const express = require('express')
 const app = express()
-const port = 3001
+const port = process.env.PORT || 3001
 const mongoose = require('mongoose');
 
-const Mydata= require("./models/myDataSchema")
+
+
+const allRoutes = require('./routes/allRoutes')
+const addUserRoutes = require('./routes/addRoutes')
+const methodOverride = require('method-override');
+// استيراد قائمة الدول
+const countries = require('./data/countries');
+
+// جعل قائمة الدول متاحة في جميع قوالب EJS
+app.locals.countries = countries;
 
 app.set('view engine', 'ejs')
 
 app.use(express.urlencoded({ extended: true }));
+// ✅ تفعيل method-override
+// يبحث عن حقل `_method` في req.body أو query string
+app.use(methodOverride('_method'));
 app.use(express.static('public'))
 
 
@@ -28,23 +40,6 @@ liveReloadServer.server.once("connection", () => {
 });
 // -------------------------------------
 
-app.get('/', (req, res) => {
-  res.render("index",{})
-
-})
-
-app.get("/user/add.html", (req, res) => {
-  res.render("user/add")
-})
-
-app.get("/user/view.html", (req, res) => {
-  res.render("user/view")
-})
-
-app.get("/user/edit.html", (req, res) => {
-  res.render("user/edit")
-})
-
 
 mongoose.connect("mongodb+srv://mustafayounis:JiE7aa2VqtlzQbFV@cluster0.372phde.mongodb.net/all-data?appName=Cluster0")
 .then(()=>{
@@ -55,3 +50,7 @@ mongoose.connect("mongodb+srv://mustafayounis:JiE7aa2VqtlzQbFV@cluster0.372phde.
 .catch((err) => {
     console.log("❌ خطأ في الاتصال بقاعدة البيانات:", err)
 })
+
+
+app.use( allRoutes)
+app.use( addUserRoutes)
