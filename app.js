@@ -51,6 +51,10 @@ mongoose.connect("mongodb+srv://mustafayounis:JiE7aa2VqtlzQbFV@cluster0.372phde.
     console.log("❌ خطأ في الاتصال بقاعدة البيانات:", err)
 })
 
+app.listen(port, '0.0.0.0', () => {
+  console.log(`Server running on port ${port}`);
+});
+
 
 app.use( allRoutes)
 app.use( addUserRoutes)
