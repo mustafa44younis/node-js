@@ -24,7 +24,7 @@ const renderEditPage =  (req, res) => {
 
     }).catch((err)=>{
         console.log(err)
-        res.redirect("/")
+        res.redirect("/home")
     })
     
     }
@@ -42,7 +42,7 @@ const renderViewPage =  (req, res) => {
 
     }).catch((err)=>{
         console.log("❌ خطأ:", err)
-        res.redirect('/')  
+        res.redirect('/home')  
     })
     
     }
@@ -67,10 +67,10 @@ const deleteUser =  (req, res) => {
     User.findByIdAndDelete(req.params.id)
     .then((result)=>{
         console.log("Doneee")
-        res.redirect("/" ,{user: result})
+        res.redirect("/home" ,{user: result})
     }).catch((err)=>{
         console.log('❌ خطأ في الحذف:', err);
-        res.redirect('/');
+        res.redirect('/home');
     })
 
     
@@ -83,7 +83,7 @@ const updateUser =  (req,res)=>{
     User.findByIdAndUpdate(userId , updatedData , { new: true })
     .then((result)=>{
 
-        res.redirect("/")
+        res.redirect("/home")
     })
     .catch((err)=>{
         console.log("خطا في التحديث ❌", err)
@@ -104,7 +104,7 @@ const createUser = (req, res) => {
     .create(req.body)
     .then(()=>{
 
-        res.redirect("/")
+        res.redirect("/home")
     }).catch((err)=>{    
         console.log(err)
     })  

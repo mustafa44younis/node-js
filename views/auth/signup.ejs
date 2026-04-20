@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-bs-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>إنشاء حساب | Node.js App</title>
+  
+  <!-- Bootstrap & Icons -->
+  <link rel="stylesheet" href="/bootstrap-icons-1.10.5/font/bootstrap-icons.min.css">
+  <link href="/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="/css/dark-light.css">
+  <link rel="stylesheet" href="/css/myStyle.css">
+  
+  <style>
+    .signup-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      background: linear-gradient(145deg, #0f2b9e 0%, #3a0ca3 100%);
+    }
+    [data-bs-theme="dark"] .signup-page {
+      background: linear-gradient(145deg, #0b0e1a 0%, #1a103c 100%);
+    }
+
+    .signup-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 2.5rem;
+      padding: 2.5rem 2rem;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: transform 0.2s;
+    }
+    [data-bs-theme="dark"] .signup-card {
+      background: rgba(20, 30, 50, 0.9);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .signup-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(145deg, #1e3c72, #2a5298);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    [data-bs-theme="dark"] .signup-title {
+      background: linear-gradient(145deg, #a0c4ff, #d9b8ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .signup-subtitle {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 2rem;
+    }
+    [data-bs-theme="dark"] .signup-subtitle {
+      color: #e2e8f0;
+    }
+
+    .form-control {
+      border-radius: 40px;
+      padding: 0.9rem 1.2rem;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+    [data-bs-theme="dark"] .form-control {
+      background: rgba(0,0,0,0.3);
+      border-color: #475569;
+      color: white;
+    }
+    .form-control:focus {
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+      border-color: #3b82f6;
+    }
+
+    .btn-signup {
+      background: linear-gradient(145deg, #10b981, #059669);
+      color: white;
+      border: none;
+      border-radius: 60px;
+      padding: 0.9rem;
+      font-weight: 600;
+      font-size: 1.2rem;
+      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.2);
+      transition: all 0.2s;
+    }
+    .btn-signup:hover {
+      background: linear-gradient(145deg, #0d9668, #047857);
+      transform: scale(1.01);
+    }
+
+    .alert {
+      border-radius: 30px;
+      font-size: 0.95rem;
+    }
+
+    .dark-light-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1060;
+    }
+
+    .back-link {
+      color: #64748b;
+      text-decoration: none;
+    }
+    .back-link:hover {
+      color: #0f2b9e;
+    }
+
+    @media (max-width: 480px) {
+      .signup-card {
+        padding: 2rem 1.2rem;
+        border-radius: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="signup-page">
+
+  <div class="signup-card">
+    <h1 class="signup-title">إنشاء حساب</h1>
+    <p class="signup-subtitle">املأ البيانات للانضمام إلينا</p>
+
+    <!-- عرض رسالة خطأ -->
+    <% if (locals.error) { %>
+      <div class="alert alert-danger d-flex align-items-center" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        <%= error %>
+      </div>
+    <% } %>
+
+    <form action="/signup" method="POST">
+      <!-- Username -->
+      <div class="mb-3">
+        <label for="username" class="form-label fw-semibold">اسم المستخدم</label>
+        <div class="input-group">
+          <span class="input-group-text bg-transparent border-end-0 rounded-end-0" style="border-radius: 40px 0 0 40px;">
+            <i class="bi bi-person"></i>
+          </span>
+          <input type="text" class="form-control border-start-0" id="username" name="username" 
+                 placeholder="أدخل اسم المستخدم" required value="<%= locals.oldUsername || '' %>">
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label for="email" class="form-label fw-semibold">البريد الإلكتروني</label>
+        <div class="input-group">
+          <span class="input-group-text bg-transparent border-end-0 rounded-end-0" style="border-radius: 40px 0 0 40px;">
+            <i class="bi bi-envelope"></i>
+          </span>
+          <input type="email" class="form-control border-start-0" id="email" name="email" 
+                 placeholder="name@example.com" required value="<%= locals.oldEmail || '' %>">
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label for="password" class="form-label fw-semibold">كلمة المرور</label>
+        <div class="input-group">
+          <span class="input-group-text bg-transparent border-end-0 rounded-end-0" style="border-radius: 40px 0 0 40px;">
+            <i class="bi bi-lock"></i>
+          </span>
+          <input type="password" class="form-control border-start-0" id="password" name="password" 
+                 placeholder="••••••••" required>
+        </div>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="mb-4">
+        <label for="confirmPassword" class="form-label fw-semibold">تأكيد كلمة المرور</label>
+        <div class="input-group">
+          <span class="input-group-text bg-transparent border-end-0 rounded-end-0" style="border-radius: 40px 0 0 40px;">
+            <i class="bi bi-lock-fill"></i>
+          </span>
+          <input type="password" class="form-control border-start-0" id="confirmPassword" name="confirmPassword" 
+                 placeholder="••••••••" required>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="btn btn-signup w-100">
+        <i class="bi bi-check-lg ms-2"></i>تأكيد إنشاء الحساب
+      </button>
+    </form>
+
+    <!-- Links -->
+    <div class="text-center mt-4">
+      <a href="/" class="back-link">
+        <i class="bi bi-arrow-left ms-1"></i> العودة للترحيب
+      </a>
+      <span class="mx-2 text-muted">|</span>
+      <a href="/login" class="back-link">تسجيل الدخول</a>
+    </div>
+
+  </div>
+</div>
+
+</body>
+
+<script src="/js/bootstrap.bundle.min.js"></script>
+<script src="/js/color-modes.js"></script>
+<script src="/js/sidebars.js"></script>
+</html>
