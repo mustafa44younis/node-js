@@ -112,4 +112,13 @@ const createUser = (req, res) => {
     }
 // -------------------------------------------------------------------
 
-module.exports ={getAllUsers ,renderEditPage,renderViewPage ,searchUsers,deleteUser,updateUser,renderAddPage,createUser}
+module.exports ={
+    getAllUsers ,
+    renderEditPage,
+    renderViewPage,
+    searchUsers,
+    deleteUser,
+    updateUser,
+    renderAddPage,
+    createUser
+}

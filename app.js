@@ -3,7 +3,7 @@ const app = express()
 const port = process.env.PORT || 3001
 const mongoose = require('mongoose');
 
-
+require('dotenv').config()
 
 const allRoutes = require('./routes/allRoutes')
 const addUserRoutes = require('./routes/addRoutes')
@@ -21,6 +21,10 @@ app.use(express.urlencoded({ extended: true }));
 // يبحث عن حقل `_method` في req.body أو query string
 app.use(methodOverride('_method'));
 app.use(express.static('public'))
+
+// cookie-parser
+var cookieParser = require('cookie-parser')
+app.use(cookieParser())
 
 
 // Auto Refresh
@@ -41,7 +45,7 @@ liveReloadServer.server.once("connection", () => {
 // -------------------------------------
 
 
-mongoose.connect("mongodb+srv://mustafayounis:JiE7aa2VqtlzQbFV@cluster0.372phde.mongodb.net/all-data?appName=Cluster0")
+mongoose.connect(process.env.MONGODB_URL)
 .then(()=>{
     app.listen(port, () => {
     console.log(`http://localhost:${port}/`)

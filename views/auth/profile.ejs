@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-bs-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>الملف الشخصي | Node.js App</title>
+  
+  <link rel="stylesheet" href="/bootstrap-icons-1.10.5/font/bootstrap-icons.min.css">
+  <link href="/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/dark-light.css">
+  <link rel="stylesheet" href="/css/myStyle.css">
+  
+  <style>
+    .profile-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: linear-gradient(145deg, #0f2b9e 0%, #3a0ca3 100%);
+    }
+    [data-bs-theme="dark"] .profile-page {
+      background: linear-gradient(145deg, #0b0e1a 0%, #1a103c 100%);
+    }
+
+    .profile-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 2.5rem;
+      padding: 2.5rem 2rem;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      text-align: center;
+    }
+    [data-bs-theme="dark"] .profile-card {
+      background: rgba(20, 30, 50, 0.9);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .profile-avatar {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 1.5rem;
+      background: linear-gradient(145deg, #4a6cfa, #b185f5);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(74, 108, 250, 0.3);
+    }
+    .profile-avatar i {
+      font-size: 3.5rem;
+      color: white;
+    }
+
+    .profile-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(145deg, #1e3c72, #2a5298);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    [data-bs-theme="dark"] .profile-title {
+      background: linear-gradient(145deg, #a0c4ff, #d9b8ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .profile-email {
+      font-size: 1.2rem;
+      padding: 0.75rem 1.5rem;
+      background: rgba(0,0,0,0.03);
+      border-radius: 60px;
+      display: inline-block;
+      margin: 1.5rem 0 2rem;
+      border: 1px dashed rgba(0,0,0,0.1);
+      color: #2c3e50;
+    }
+    [data-bs-theme="dark"] .profile-email {
+      background: rgba(255,255,255,0.05);
+      border-color: #475569;
+      color: #e2e8f0;
+    }
+    .profile-email i {
+      margin-left: 8px;
+      opacity: 0.7;
+    }
+
+    .btn-signout {
+      background: linear-gradient(145deg, #ef4444, #b91c1c);
+      color: white;
+      border: none;
+      border-radius: 60px;
+      padding: 0.9rem 1.5rem;
+      font-weight: 600;
+      font-size: 1.2rem;
+      box-shadow: 0 8px 18px rgba(239, 68, 68, 0.2);
+      transition: all 0.2s;
+      width: 100%;
+    }
+    .btn-signout:hover {
+      background: linear-gradient(145deg, #dc2626, #991b1b);
+      transform: scale(1.01);
+      color: white;
+    }
+
+    .back-link {
+      color: #64748b;
+      text-decoration: none;
+      margin-top: 1.5rem;
+      display: inline-block;
+    }
+    .back-link:hover {
+      color: #0f2b9e;
+    }
+
+    .dark-light-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1060;
+    }
+
+    @media (max-width: 480px) {
+      .profile-card {
+        padding: 2rem 1.2rem;
+        border-radius: 2rem;
+      }
+      .profile-avatar {
+        width: 80px;
+        height: 80px;
+      }
+      .profile-avatar i {
+        font-size: 2.8rem;
+      }
+      .profile-email {
+        font-size: 1rem;
+        word-break: break-all;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="profile-page">
+  <div class="dark-light-toggle">
+    <%- include('componenats/dark-light.ejs') %>
+  </div>
+
+  <div class="profile-card">
+    <div class="profile-avatar">
+      <i class="bi bi-person-check"></i>
+    </div>
+    
+    <h1 class="profile-title">مرحباً، <%= user.username || 'مستخدم' %></h1>
+    
+    <div class="profile-email">
+      <i class="bi bi-envelope"></i> 
+      <%= user.email %>
+    </div>
+    
+    <form action="/logout" method="POST">
+      <button type="submit" class="btn btn-signout">
+        <i class="bi bi-box-arrow-right ms-2"></i> تسجيل الخروج
+      </button>
+    </form>
+    
+    <a href="/" class="back-link">
+      <i class="bi bi-arrow-left ms-1"></i> العودة للرئيسية
+    </a>
+  </div>
+</div>
+
+<script src="/js/bootstrap.bundle.min.js"></script>
+<script src="/js/color-modes.js"></script>
+<script src="/js/sidebars.js"></script>
+</body>
+</html>

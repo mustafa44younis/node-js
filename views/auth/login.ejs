@@ -1,194 +1,207 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-bs-theme="auto">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>تسجيل الدخول | Node.js App</title>
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول</title>
+
   <link rel="stylesheet" href="/bootstrap-icons-1.10.5/font/bootstrap-icons.min.css">
   <link href="/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="/css/dark-light.css">
-  <link rel="stylesheet" href="/css/myStyle.css">
-  
+
   <style>
-    .login-page {
-      min-height: 100vh;
+    body {
+      margin: 0;
+      font-family: system-ui;
+      background: #f3f4f6;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
-      background: linear-gradient(145deg, #0f2b9e 0%, #3a0ca3 100%);
-    }
-    [data-bs-theme="dark"] .login-page {
-      background: linear-gradient(145deg, #0b0e1a 0%, #1a103c 100%);
+      min-height: 100vh;
     }
 
-    .login-card {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-radius: 2.5rem;
-      padding: 2.5rem 1.8rem;
-      max-width: 480px;
+    .container-box {
       width: 100%;
-      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-    }
-    [data-bs-theme="dark"] .login-card {
-      background: rgba(20, 30, 50, 0.9);
-      border-color: rgba(255, 255, 255, 0.08);
-    }
-
-    .login-title {
-      font-size: 2.2rem;
-      font-weight: 700;
-      text-align: center;
-      margin-bottom: 0.5rem;
-      background: linear-gradient(145deg, #1e3c72, #2a5298);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    [data-bs-theme="dark"] .login-title {
-      background: linear-gradient(145deg, #a0c4ff, #d9b8ff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .login-subtitle {
-      text-align: center;
-      color: #2c3e50;
-      margin-bottom: 2rem;
-    }
-    [data-bs-theme="dark"] .login-subtitle {
-      color: #e2e8f0;
-    }
-
-    .form-control {
-      border-radius: 30px;
-      padding: 0.9rem 1.2rem;
-      background: rgba(255,255,255,0.7);
-      border: 1px solid rgba(0,0,0,0.1);
-    }
-    [data-bs-theme="dark"] .form-control {
-      background: rgba(0,0,0,0.3);
-      border-color: #475569;
-      color: white;
-    }
-    .form-control:focus {
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
-      border-color: #3b82f6;
-    }
-
-    .btn-login {
-      background: linear-gradient(145deg, #0634ff, #6d28d9);
-      color: white;
-      border: none;
-      border-radius: 60px;
-      padding: 0.9rem;
-      font-weight: 600;
-      font-size: 1.2rem;
-      box-shadow: 0 8px 18px rgba(6, 52, 255, 0.2);
-      transition: all 0.2s;
-    }
-    .btn-login:hover {
-      background: linear-gradient(145deg, #0026cc, #5b21b6);
-      transform: scale(1.01);
-    }
-
-    .alert {
+      max-width: 420px;
+      background: white;
+      padding: 2rem;
       border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .avatar {
+      width: 70px;
+      height: 70px;
+      background: #e5e7eb;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: auto;
+      margin-bottom: 1rem;
+      font-size: 28px;
+      color: #3b82f6;
+    }
+
+    h2 {
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #6b7280;
+      margin-bottom: 1.5rem;
       font-size: 0.95rem;
     }
 
-    .dark-light-toggle {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 1060;
+    .alert {
+      border-radius: 12px;
+      font-size: 0.9rem;
     }
 
-    .back-link {
-      color: #64748b;
+    label {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      border-radius: 12px;
+      padding: 0.7rem 1rem;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+    }
+
+    .form-control:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59,130,246,0.2);
+      background: white;
+    }
+
+    .input-group-text {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-left: none;
+      border-radius: 12px 0 0 12px;
+    }
+
+    .input-group .form-control {
+      border-left: none;
+    }
+
+    .forgot {
+      font-size: 0.85rem;
+      color: #3b82f6;
       text-decoration: none;
     }
-    .back-link:hover {
-      color: #0f2b9e;
+
+    .forgot:hover {
+      text-decoration: underline;
     }
 
-    @media (max-width: 480px) {
-      .login-card {
-        padding: 2rem 1.2rem;
-        border-radius: 2rem;
-      }
+    .btn-login {
+      width: 100%;
+      border-radius: 12px;
+      padding: 0.8rem;
+      background: black;
+      color: white;
+      border: none;
+      font-weight: 600;
+      margin-top: 1rem;
+      position: relative;
+    }    
+
+    .footer-links {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.9rem;
     }
+
+    .footer-links a {
+      text-decoration: none;
+      color: #6b7280;
+    }
+
+    .footer-links a:hover {
+      color: black;
+    }
+
   </style>
 </head>
 <body>
 
-<div class="login-page">
+<div class="container-box">
 
-  <div class="login-card">
-    <h1 class="login-title">تسجيل الدخول</h1>
-    <p class="login-subtitle mt-4">أدخل بياناتك للمتابعة</p>
-
-    <!-- عرض رسالة خطأ إن وجدت -->
-    <% if (locals.error) { %>
-      <div class="alert alert-danger d-flex align-items-center" role="alert">
-        <i class="bi bi-exclamation-triangle-fill me-2"></i>
-        <%= error %>
-      </div>
-    <% } %>
-
-    <form action="/login" method="POST">
-      <div class="mb-3">
-        <label for="email" class="form-label fw-semibold">البريد الإلكتروني</label>
-        <div class="input-group">
-          <span class="input-group-text bg-transparent border-end-0 rounded-end-0" style="border-radius: 30px 0 0 30px;">
-            <i class="bi bi-envelope"></i>
-          </span>
-          <input type="email" class="form-control border-start-0" id="email" name="email" 
-                 placeholder="name@example.com" required autofocus value="<%= locals.oldEmail || '' %>">
-        </div>
-      </div>
-
-      <div class="mb-4">
-        <label for="password" class="form-label fw-semibold">كلمة المرور</label>
-        <div class="input-group">
-          <span class="input-group-text bg-transparent border-end-0 rounded-end-0" style="border-radius: 30px 0 0 30px;">
-            <i class="bi bi-lock"></i>
-          </span>
-          <input type="password" class="form-control border-start-0" id="password" name="password" 
-                 placeholder="•••••••" required>
-        </div>
-      </div>
-
-      <button type="submit" class="btn btn-login w-100">
-        <i class="bi bi-box-arrow-in-right ms-2"></i>دخول
-      </button>
-    </form>
-
-    <div class="text-center mt-4">
-      <a href="/" class="back-link">
-        <i class="bi bi-arrow-left ms-1"></i> العودة للترحيب
-      </a>
-      <span class="mx-2 text-muted">|</span>
-      <a href="/signup" class="back-link">إنشاء حساب جديد</a>
-    </div>
-
-    <div class="welcome-footer mt-3">
-      <i class="bi bi-suit-heart-fill"></i> 
-      mustafa younis 
-      <i class="bi bi-suit-heart-fill"></i>
-    </div>
+  <div class="avatar">
+    <i class="bi bi-person"></i>
   </div>
+
+  <h2>مرحباً بعودتك</h2>
+  <div class="subtitle">أدخل بياناتك للمتابعة إلى حسابك</div>
+
+  <% if (locals.error) { %>
+    <div class="alert alert-danger d-flex align-items-center">
+      <i class="bi bi-exclamation-circle me-2"></i>
+      <%= error %>
+    </div>
+  <% } %>
+
+  <form action="/login" method="POST">
+
+    <div class="mb-3">
+      <label>البريد الإلكتروني</label>
+      <div class="input-group">
+        <input type="email" class="form-control" name="email" required value="<%= locals.oldEmail || '' %>">
+        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+      </div>
+    </div>
+
+    <div class="mb-2 d-flex justify-content-between">
+      <label>كلمة المرور</label>
+      <a href="#" class="forgot">نسيت كلمة المرور؟</a>
+    </div>
+
+    <div class="mb-3">
+      <div class="input-group">
+        <input type="password" id="password" class="form-control" name="password" required>
+        <span class="input-group-text" onclick="togglePassword('password', this)" style="cursor:pointer;">
+          <i class="bi bi-eye-slash"></i>
+        </span>
+      </div>
+    </div>
+
+    <div class="form-check mb-3">
+      <input class="form-check-input" type="checkbox" id="remember">
+      <label class="form-check-label">تذكرني لمدة 30 يوم</label>
+    </div>
+
+    <button type="submit" class="btn-login">
+     
+      تسجيل الدخول
+    </button>
+
+  </form>
+
+  <div class="footer-links">
+    <a href="/">الصفحة الرئيسية</a> |
+    <a href="/signup">إنشاء حساب</a>
+  </div>
+
 </div>
 
+<script>
+function togglePassword(fieldId, element) {
+  const field = document.getElementById(fieldId);
+  const icon = element.querySelector('i');
+  if (field.type === 'password') {
+    field.type = 'text';
+    icon.classList.replace('bi-eye-slash', 'bi-eye');
+  } else {
+    field.type = 'password';
+    icon.classList.replace('bi-eye', 'bi-eye-slash');
+  }
+}
+</script>
+
 </body>
-
-<script src="/js/bootstrap.bundle.min.js"></script>
-<script src="/js/color-modes.js"></script>
-<script src="/js/sidebars.js"></script>
-
 </html>
