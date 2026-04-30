@@ -1,128 +1,98 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="auto">
-  <head>
-    <script src="../js/color-modes.js"></script>
-    <link
-      rel="stylesheet"
-      href="../bootstrap-icons-1.10.5/font/bootstrap-icons.min.css"
-    />
-    <link rel="shortcut icon" href="../img/ali.png" type="image/x-icon">
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="" />
-    <meta
-      name="author"
-      content="Mark Otto, Jacob Thornton, and Bootstrap contributors"
-    />
-    <meta name="generator" content="Hugo 0.112.5" />
-    <title>Home page</title>
+<head>
+  <script src="../js/color-modes.js"></script>
+  <link rel="stylesheet" href="../bootstrap-icons-1.10.5/font/bootstrap-icons.min.css" />
+  <link rel="shortcut icon" href="../img/ali.png" type="image/x-icon">
 
-    <link href="../css/bootstrap.min.css" rel="stylesheet" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="" />
+  <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors" />
+  <meta name="generator" content="Hugo 0.112.5" />
+  <title>Home page</title>
 
- <link rel="stylesheet" href="../css/dark-light.css">
+  <link href="../css/bootstrap.min.css" rel="stylesheet" />
 
-    <!-- Custom styles for this template -->
-    <link href="../css/sidebars.css" rel="stylesheet" />
-    <link rel="stylesheet" href="../css/myStyle.css" />
-  </head>
-  <body>
-    <%- include('../componenats/dark-light.ejs') %>
+  <link rel="stylesheet" href="../css/dark-light.css">
+
+  <!-- Custom styles for this template -->
+  <link href="../css/sidebars.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/myStyle.css" />
+</head>
+
+<body>
+  <%- include('../componenats/dark-light.ejs') %>
 
     <main class="d-flex flex-nowrap">
-     <%- include('../componenats/sidebar.ejs',{currentPage : "add"}) %>
+      <%- include('../componenats/sidebar.ejs',{currentPage : "add" }) %>
 
-      <section class="w-100">
-       <%- include('../componenats/navbar.ejs') %>
+        <section class="w-100">
+          <%- include('../componenats/navbar.ejs') %>
 
-        <form class="mx-0 row gx-3 gy-4 mt-3" method="post" action="/user/add.html">
-          <div class="col-md-6">
-            <label for="inputfirstName4" class="form-label">First Name:</label>
-            <input
-              name="firstName"
-              placeholder="First Name"
-              type="text"
-              class="form-control"
-              id="inputfirstName4"
-            />
-          </div>
-          <div class="col-md-6">
-            <label for="inputlastName4" class="form-label">Last Name:</label>
-            <input
-              name="lastName"
-              placeholder="Last Name"
-              type="text"
-              class="form-control"
-              id="inputlastName4"
-            />
-          </div>
+            <form class="mx-0 row gx-3 gy-4 mt-3" method="post" action="/user/add.html">
+              <div class="col-md-6">
+                <label for="inputfirstName4" class="form-label">First Name:</label>
+                <input name="firstName" placeholder="First Name" type="text" class="form-control"
+                  id="inputfirstName4" />
+              </div>
+              <div class="col-md-6">
+                <label for="inputlastName4" class="form-label">Last Name:</label>
+                <input name="lastName" placeholder="Last Name" type="text" class="form-control" id="inputlastName4" />
+              </div>
 
-          <div class="col-md-6">
-            <label for="inputemail4" class="form-label">Email:</label>
-            <input
-              name="email"
-              placeholder="XXX@gmail.com"
-              type="email"
-              class="form-control"
-              id="inputemail4"
-            />
-          </div>
-          <div class="col-md-6">
-            <label for="inputtele4" class="form-label">Telephone:</label>
-            <input
-              name="phoneNumber"
-              placeholder="011987899"
-              type="number"
-              class="form-control"
-              id="inputtele4"
-            />
-          </div>
+              <div class="col-md-6">
+                <label for="inputemail4" class="form-label">Email:</label>
+                <input name="email" placeholder="XXX@gmail.com" type="email" class="form-control" id="inputemail4" />
+              </div>
+              <div class="col-md-6">
+                <label for="inputtele4" class="form-label">Telephone:</label>
+                <input name="phoneNumber" placeholder="011987899" type="number" class="form-control" id="inputtele4" />
+              </div>
 
-          <div>
-            <div class="col-md-6">
-              <label for="inputage4" class="form-label">Age:</label>
-              <input
-                name="age"
-                placeholder="Your Age: ..."
-                type="number"
-                class="form-control"
-                id="inputage4"
-              />
-            </div>
-          </div>
+              <div>
+                <div class="col-md-6">
+                  <label for="inputage4" class="form-label">Age:</label>
+                  <input name="age" placeholder="Your Age: ..." type="number" class="form-control" id="inputage4" />
+                </div>
+              </div>
 
-          <div>
-            <div class="col-md-6">
-              <label for="inputCountry" class="form-label">Country:</label>
-              <select id="inputCountry" name="country" class="form-select">
-                <option value="" disabled selected>اختر الدولة...</option>
-                <% countries.forEach(country => { %>
-                  <option value="<%= country.name %>"><%= country.name %></option>
-                <% }) %>
-              </select>
-            </div>
-          </div>
+              <div>
+                <div class="col-md-6">
+                  <label for="inputCountry" class="form-label">Country:</label>
+                  <select id="inputCountry" name="country" class="form-select">
+                    <option value="" disabled selected>اختر الدولة...</option>
+                    <% countries.forEach(country=> { %>
+                      <option value="<%= country.name %>">
+                        <%= country.name %>
+                      </option>
+                      <% }) %>
+                  </select>
+                </div>
+              </div>
 
-          <div>
-            <div class="col-md-6">
-              <label for="inputGender" class="form-label">Gender:</label>
-              <select name="gender" id="inputGender" class="form-select">
-                <option selected hidden disabled>Choose here ...</option>
-                <option>Male</option>
-                <option>Female</option>
-              </select>
-            </div>
-          </div>
+              <div>
+                <div class="col-md-6">
+                  <label for="inputGender" class="form-label">Gender:</label>
+                  <select name="gender" id="inputGender" class="form-select">
+                    <option selected hidden disabled>Choose here ...</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                  </select>
+                </div>
+              </div>
 
-          <div class="col-12">
-            <button type="submit" class="btn btn-primary">Submit</button>
-          </div>
-        </form>
-      </section>
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary">Submit</button>
+              </div>
+            </form>
+        </section>
     </main>
     <script src="../js/bootstrap.bundle.min.js"></script>
 
     <script src="../js/sidebars.js"></script>
     <script src="../js/main.js"></script>
-  </body>
+</body>
+
 </html>

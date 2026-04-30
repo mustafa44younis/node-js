@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,7 +26,7 @@
       background: white;
       padding: 2rem;
       border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
     }
 
     .avatar {
@@ -74,7 +75,7 @@
 
     .form-control:focus {
       border-color: #3b82f6;
-      box-shadow: 0 0 0 2px rgba(59,130,246,0.2);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
       background: white;
     }
 
@@ -109,7 +110,7 @@
       font-weight: 600;
       margin-top: 1rem;
       position: relative;
-    }    
+    }
 
     .footer-links {
       text-align: center;
@@ -125,83 +126,84 @@
     .footer-links a:hover {
       color: black;
     }
-
   </style>
 </head>
+
 <body>
 
-<div class="container-box">
+  <div class="container-box">
 
-  <div class="avatar">
-    <i class="bi bi-person"></i>
+    <div class="avatar">
+      <i class="bi bi-person"></i>
+    </div>
+
+    <h2>مرحباً بعودتك</h2>
+    <div class="subtitle">أدخل بياناتك للمتابعة إلى حسابك</div>
+
+    <% if (locals.error) { %>
+      <div class="alert alert-danger d-flex align-items-center">
+        <i class="bi bi-exclamation-circle me-2"></i>
+        <%= error %>
+      </div>
+      <% } %>
+
+        <form action="/login" method="POST">
+
+          <div class="mb-3">
+            <label>البريد الإلكتروني</label>
+            <div class="input-group">
+              <input type="email" class="form-control" name="email" required value="<%= locals.oldEmail || '' %>">
+              <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+            </div>
+          </div>
+
+          <div class="mb-2 d-flex justify-content-between">
+            <label>كلمة المرور</label>
+            <a href="#" class="forgot">نسيت كلمة المرور؟</a>
+          </div>
+
+          <div class="mb-3">
+            <div class="input-group">
+              <input type="password" id="password" class="form-control" name="password" required>
+              <span class="input-group-text" onclick="togglePassword('password', this)" style="cursor:pointer;">
+                <i class="bi bi-eye-slash"></i>
+              </span>
+            </div>
+          </div>
+
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="remember">
+            <label class="form-check-label">تذكرني لمدة 30 يوم</label>
+          </div>
+
+          <button type="submit" class="btn-login">
+
+            تسجيل الدخول
+          </button>
+
+        </form>
+
+        <div class="footer-links">
+          <a href="/">الصفحة الرئيسية</a> |
+          <a href="/signup">إنشاء حساب</a>
+        </div>
+
   </div>
 
-  <h2>مرحباً بعودتك</h2>
-  <div class="subtitle">أدخل بياناتك للمتابعة إلى حسابك</div>
-
-  <% if (locals.error) { %>
-    <div class="alert alert-danger d-flex align-items-center">
-      <i class="bi bi-exclamation-circle me-2"></i>
-      <%= error %>
-    </div>
-  <% } %>
-
-  <form action="/login" method="POST">
-
-    <div class="mb-3">
-      <label>البريد الإلكتروني</label>
-      <div class="input-group">
-        <input type="email" class="form-control" name="email" required value="<%= locals.oldEmail || '' %>">
-        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-      </div>
-    </div>
-
-    <div class="mb-2 d-flex justify-content-between">
-      <label>كلمة المرور</label>
-      <a href="#" class="forgot">نسيت كلمة المرور؟</a>
-    </div>
-
-    <div class="mb-3">
-      <div class="input-group">
-        <input type="password" id="password" class="form-control" name="password" required>
-        <span class="input-group-text" onclick="togglePassword('password', this)" style="cursor:pointer;">
-          <i class="bi bi-eye-slash"></i>
-        </span>
-      </div>
-    </div>
-
-    <div class="form-check mb-3">
-      <input class="form-check-input" type="checkbox" id="remember">
-      <label class="form-check-label">تذكرني لمدة 30 يوم</label>
-    </div>
-
-    <button type="submit" class="btn-login">
-     
-      تسجيل الدخول
-    </button>
-
-  </form>
-
-  <div class="footer-links">
-    <a href="/">الصفحة الرئيسية</a> |
-    <a href="/signup">إنشاء حساب</a>
-  </div>
-
-</div>
-
-<script>
-function togglePassword(fieldId, element) {
-  const field = document.getElementById(fieldId);
-  const icon = element.querySelector('i');
-  if (field.type === 'password') {
-    field.type = 'text';
-    icon.classList.replace('bi-eye-slash', 'bi-eye');
-  } else {
-    field.type = 'password';
-    icon.classList.replace('bi-eye', 'bi-eye-slash');
-  }
-}
-</script>
+  <script>
+    function togglePassword(fieldId, element) {
+      const field = document.getElementById(fieldId);
+      const icon = element.querySelector('i');
+      if (field.type === 'password') {
+        field.type = 'text';
+        icon.classList.replace('bi-eye-slash', 'bi-eye');
+      } else {
+        field.type = 'password';
+        icon.classList.replace('bi-eye', 'bi-eye-slash');
+      }
+    }
+  </script>
 
 </body>
+
 </html>

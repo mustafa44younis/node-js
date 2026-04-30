@@ -29,7 +29,7 @@ const checkIfUser = ( req , res, next)=>{
                 res.locals.user= null
                 next()
             }else{
-                const loginUser = await AuthUser.findById(decoded.id)
+                const loginUser = await AuthUser.findById(decoded.id).select("-password")
 
                 res.locals.user = loginUser
                 next()    

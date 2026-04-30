@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,7 +26,7 @@
       background: white;
       padding: 2rem;
       border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
     }
 
     .avatar {
@@ -74,7 +75,7 @@
 
     .form-control:focus {
       border-color: #10b981;
-      box-shadow: 0 0 0 2px rgba(16,185,129,0.2);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
       background: white;
     }
 
@@ -101,7 +102,7 @@
       position: relative;
     }
 
-  
+
 
     .footer-links {
       text-align: center;
@@ -117,97 +118,104 @@
     .footer-links a:hover {
       color: black;
     }
-
   </style>
 </head>
+
 <body>
 
-<div class="container-box">
+  <div class="container-box">
 
-  <div class="avatar">
-    <i class="bi bi-person-plus"></i>
+    <div class="avatar">
+      <i class="bi bi-person-plus"></i>
+    </div>
+
+    <h2>إنشاء حساب</h2>
+    <div class="subtitle">املأ البيانات للانضمام إلينا</div>
+
+    <% if (locals.errors && errors.length> 0) { %>
+      <div class="alert alert-danger py-2 px-3">
+        <ul class="mb-0">
+          <% errors.forEach(err=> { %>
+            <li>
+              <%= err %>
+            </li>
+            <% }) %>
+        </ul>
+      </div>
+      <% } else if (locals.error) { %>
+        <div class="alert alert-danger">
+          <%= error %>
+        </div>
+        <% } %>
+
+          <form action="/signup" method="POST">
+
+            <div class="mb-3">
+              <label>اسم المستخدم</label>
+              <div class="input-group">
+                <input type="text" class="form-control" name="username" required
+                  value="<%= locals.oldUsername || '' %>">
+                <span class="input-group-text"><i class="bi bi-person"></i></span>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label>البريد الإلكتروني</label>
+              <div class="input-group">
+                <input type="email" class="form-control" name="email" required value="<%= locals.oldEmail || '' %>">
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label>كلمة المرور</label>
+              <div class="input-group">
+                <input type="password" id="password" class="form-control" name="password" required>
+                <span class="input-group-text" onclick="togglePassword('password', this)" style="cursor:pointer;">
+                  <i class="bi bi-eye-slash"></i>
+                </span>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label>تأكيد كلمة المرور</label>
+              <div class="input-group">
+                <input type="password" id="confirmPassword" class="form-control" name="confirmPassword" required>
+                <span class="input-group-text" onclick="togglePassword('confirmPassword', this)"
+                  style="cursor:pointer;">
+                  <i class="bi bi-eye-slash"></i>
+                </span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-signup">
+
+              تأكيد إنشاء الحساب
+            </button>
+
+          </form>
+
+          <div class="footer-links">
+            <a href="/">الصفحة الرئيسية</a> |
+            <a href="/login">تسجيل الدخول</a>
+          </div>
+
   </div>
 
-  <h2>إنشاء حساب</h2>
-  <div class="subtitle">املأ البيانات للانضمام إلينا</div>
-
-  <% if (locals.errors && errors.length > 0) { %>
-    <div class="alert alert-danger py-2 px-3">
-      <ul class="mb-0">
-        <% errors.forEach(err => { %>
-          <li><%= err %></li>
-        <% }) %>
-      </ul>
-    </div>
-  <% } else if (locals.error) { %>
-    <div class="alert alert-danger"><%= error %></div>
-  <% } %>
-
-  <form action="/signup" method="POST">
-
-    <div class="mb-3">
-      <label>اسم المستخدم</label>
-      <div class="input-group">
-        <input type="text" class="form-control" name="username" required value="<%= locals.oldUsername || '' %>">
-        <span class="input-group-text"><i class="bi bi-person"></i></span>
-      </div>
-    </div>
-
-    <div class="mb-3">
-      <label>البريد الإلكتروني</label>
-      <div class="input-group">
-        <input type="email" class="form-control" name="email" required value="<%= locals.oldEmail || '' %>">
-        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-      </div>
-    </div>
-
-    <div class="mb-3">
-      <label>كلمة المرور</label>
-      <div class="input-group">
-        <input type="password" id="password" class="form-control" name="password" required>
-        <span class="input-group-text" onclick="togglePassword('password', this)" style="cursor:pointer;">
-          <i class="bi bi-eye-slash"></i>
-        </span>
-      </div>
-    </div>
-
-    <div class="mb-3">
-      <label>تأكيد كلمة المرور</label>
-      <div class="input-group">
-        <input type="password" id="confirmPassword" class="form-control" name="confirmPassword" required>
-        <span class="input-group-text" onclick="togglePassword('confirmPassword', this)" style="cursor:pointer;">
-          <i class="bi bi-eye-slash"></i>
-        </span>
-      </div>
-    </div>
-
-    <button type="submit" class="btn-signup">
-      
-      تأكيد إنشاء الحساب
-    </button>
-
-  </form>
-
-  <div class="footer-links">
-    <a href="/">الصفحة الرئيسية</a> |
-    <a href="/login">تسجيل الدخول</a>
-  </div>
-
-</div>
-
-<script>
-function togglePassword(fieldId, element) {
-  const field = document.getElementById(fieldId);
-  const icon = element.querySelector('i');
-  if (field.type === 'password') {
-    field.type = 'text';
-    icon.classList.replace('bi-eye-slash', 'bi-eye');
-  } else {
-    field.type = 'password';
-    icon.classList.replace('bi-eye', 'bi-eye-slash');
-  }
-}
-</script>
+  <script>
+    function togglePassword(fieldId, element) {
+      const field = document.getElementById(fieldId);
+      const icon = element.querySelector('i');
+      if (field.type === 'password') {
+        field.type = 'text';
+        icon.classList.replace('bi-eye-slash', 'bi-eye');
+      } else {
+        field.type = 'password';
+        icon.classList.replace('bi-eye', 'bi-eye-slash');
+      }
+    }
+  </script>
 
 </body>
+
 </html>

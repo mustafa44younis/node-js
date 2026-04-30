@@ -1,129 +1,107 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="auto">
-  <head>
-    <script src="../js/color-modes.js"></script>
-    <link
-      rel="stylesheet"
-      href="../bootstrap-icons-1.10.5/font/bootstrap-icons.min.css"
-    />
-    <link rel="shortcut icon" href="../img/ali.png" type="image/x-icon">
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="" />
-    <meta
-      name="author"
-      content="Mark Otto, Jacob Thornton, and Bootstrap contributors"
-    />
-    <meta name="generator" content="Hugo 0.112.5" />
-    <title>Search page</title>
+<head>
+  <script src="../js/color-modes.js"></script>
+  <link rel="stylesheet" href="../bootstrap-icons-1.10.5/font/bootstrap-icons.min.css" />
+  <link rel="shortcut icon" href="../img/ali.png" type="image/x-icon">
 
-    <link href="../css/bootstrap.min.css" rel="stylesheet" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="" />
+  <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors" />
+  <meta name="generator" content="Hugo 0.112.5" />
+  <title>Search page</title>
 
-<link rel="stylesheet" href="../css/dark-light.css">
+  <link href="../css/bootstrap.min.css" rel="stylesheet" />
 
-    <!-- Custom styles for this template -->
-    <link href="../css/sidebars.css" rel="stylesheet" />
-    <link rel="stylesheet" href="../css/myStyle.css" />
-  </head>
-  <body>
-<%- include('../componenats/dark-light.ejs') %>
+  <link rel="stylesheet" href="../css/dark-light.css">
+
+  <!-- Custom styles for this template -->
+  <link href="../css/sidebars.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/myStyle.css" />
+</head>
+
+<body>
+  <%- include('../componenats/dark-light.ejs') %>
 
     <main class="d-flex flex-nowrap">
 
-        <%- include('../componenats/sidebar.ejs',{currentPage : "search"}) %>
+      <%- include('../componenats/sidebar.ejs',{currentPage : "search" }) %>
 
-      <section class="w-100">
-        <nav class="navbar bg-body-tertiary">
-          <div
-            class="container-fluid justify-content-center justify-content-md-between"
-          >
-            <a class="navbar-brand fw-medium fs-3 mb-1 mb-md-0"
-              >Mustafa Younis</a
-            >
+        <section class="w-100">
+          <nav class="navbar bg-body-tertiary">
+            <div class="container-fluid justify-content-center justify-content-md-between">
+              <a class="navbar-brand fw-medium fs-3 mb-1 mb-md-0">Mustafa Younis</a>
 
-            <form class="d-flex" role="search">
-              <input
-                class="form-control me-2"
-                type="search"
-                placeholder="Search"
-                aria-label="Search"
-              />
-              <button class="btn btn-outline-success" type="submit">
-                Search
-              </button>
-            </form>
-          </div>
-        </nav>
+              <form class="d-flex" role="search">
+                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                <button class="btn btn-outline-success" type="submit">
+                  Search
+                </button>
+              </form>
+            </div>
+          </nav>
 
-        <table
-          style="width: 99%"
-          class="text-center mx-auto table mt-5 table-striped table-bordered"
-        >
-          <thead>
-            <tr>
-              <th scope="col">#</th>
-              <th scope="col">Full Name</th>
-              <th scope="col">Gender</th>
-              <th scope="col">Country</th>
+          <table style="width: 99%" class="text-center mx-auto table mt-5 table-striped table-bordered">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Full Name</th>
+                <th scope="col">Gender</th>
+                <th scope="col">Email</th>
 
-              <th scope="col">Action</th>
-            </tr>
-          </thead>
-
-      
-            <tbody>
-            <% arr.forEach((item , index =1) => { %>
-                <tr>
-                <th scope="row"><%= index + 1 %></th>
-                <td><%= item.firstName + " "+ item.lastName %></td>
-                <td><%= item.gender %></td>
-                <td><%= item.email %></td>
-        
-                <td>
-                  <a
-                    data-bs-toggle="tooltip"
-                    data-bs-title="View details"
-                    data-bs-placement="top"
-                    class="btn btn-primary btn-sm"
-                    href="view/<%= item._id %>"
-                    ><i class="bi bi-eye"></i
-                  ></a>
-        
-                  <a
-                    data-bs-toggle="tooltip"
-                    data-bs-title="Edit user"
-                    data-bs-placement="top"
-                    class="btn btn-primary btn-sm"
-                    href="edit/<%= item._id %>"
-                  >
-                    <i class="bi bi-pencil"></i>
-                  </a>
-                <form method="post" action="/user/<%= item._id %>?_method=DELETE"> 
-                  <button
-                    data-bs-toggle="tooltip"
-                    data-bs-title="Delete user"
-                    data-bs-placement="top"
-                    class="btn btn-danger btn-sm"
-                  >
-                    <i class="bi bi-trash"></i>
-                  </button>
-                </form> 
-                </td>
+                <th scope="col">Action</th>
               </tr>
-             
-            <% }) %>
-        
-        
-        
+            </thead>
+
+
+            <tbody>
+              <% arr.forEach((item , index=1)=> { %>
+                <tr>
+                  <th scope="row">
+                    <%= index + 1 %>
+                  </th>
+                  <td>
+                    <%= item.firstName + " " + item.lastName %>
+                  </td>
+                  <td>
+                    <%= item.gender %>
+                  </td>
+                  <td>
+                    <%= item.email %>
+                  </td>
+
+                  <td>
+                    <a data-bs-toggle="tooltip" data-bs-title="View details" data-bs-placement="top"
+                      class="btn btn-primary btn-sm" href="view/<%= item._id %>"><i class="bi bi-eye"></i></a>
+
+                    <a data-bs-toggle="tooltip" data-bs-title="Edit user" data-bs-placement="top"
+                      class="btn btn-primary btn-sm" href="edit/<%= item._id %>">
+                      <i class="bi bi-pencil"></i>
+                    </a>
+                    <form method="post" action="/user/<%= item._id %>?_method=DELETE">
+                      <button data-bs-toggle="tooltip" data-bs-title="Delete user" data-bs-placement="top"
+                        class="btn btn-danger btn-sm">
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+
+                <% }) %>
+
+
+
             </tbody>
-      
-        </table>
-      </section>
+
+          </table>
+        </section>
     </main>
     <script src="../js/bootstrap.bundle.min.js"></script>
 
     <script src="../js/sidebars.js"></script>
     <script src="../js/main.js"></script>
-  </body>
+</body>
+
 </html>

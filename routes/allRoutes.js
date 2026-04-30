@@ -2,8 +2,9 @@
 const express = require('express')
 const { body, validationResult } = require('express-validator');
 const router = express.Router()
-const User = require("../models/customerSchema")
 
+const AuthUser = require("../models/authUser")
+const jwt = require('jsonwebtoken');
 
 let moment = require('moment')
 const userController = require("../controller/userController")
@@ -12,9 +13,17 @@ const authcontroller = require("../controller/authcontroller")
 const { requireAuth } = require('../middleware/middleware');
 const { checkIfUser } = require("../middleware/middleware")
 
-const jwt = require('jsonwebtoken');
+const multer  = require('multer')
+const upload = multer({storage: multer.diskStorage({})});
 
+// Require the Cloudinary library
+const cloudinary = require('cloudinary').v2
 
+   cloudinary.config({ 
+        cloud_name: process.env.cloud_name , 
+        api_key: process.env.api_key, 
+        api_secret: process.env.api_secret // Click 'View API Keys' above to copy your API secret
+    });
 
 router.use(checkIfUser);
 
@@ -66,16 +75,29 @@ router.post("/login",authcontroller.post_login);
 // زر logout 
 
 // معالجة تسجيل الخروج
+
 router.post('/logout', authcontroller.get_logout);
 
-// router.get('/logout', (req, res) => {
-// // مسح كوكي jwt
-// res.clearCookie('jwt');
-// // توجيه إلى صفحة تسجيل الدخول (أو welcome)
-// res.redirect('/login');
-// });
 // -----------------------------------------------------------------
+router.post('/upload-profile', upload.single('avatar'), function (req, res, next) {
+  // req.file is the `avatar` file
+  // req.body will hold the text fields, if there were any
 
+  console.log(req.file)
+
+  cloudinary.uploader.upload ( req.file.path, async (error, result)=>{
+    console.log("================================================")
+    
+    if(result){
+        const decoded = jwt.verify(req.cookies.jwt, process.env.JWTSECRET_KEY);
+       const avatar = await AuthUser.updateOne({_id : decoded.id},{profileImage : result.secure_url})
+       res.redirect("/home")
+    }
+    
+  
+});
+})
+// -----------------------------------------------------------------
 // Get request 
 
 router.get('/home', requireAuth, userController.getAllUsers)
@@ -84,7 +106,9 @@ router.get('/home', requireAuth, userController.getAllUsers)
 router.get("/edit/:id", requireAuth, userController.renderEditPage)
 
 router.get('/view/:id', requireAuth, userController.renderViewPage)
+
 //-------------------------------------------------------------------
+
 
 router.post("/search", userController.searchUsers)
 //-------------------------------------------------------------------

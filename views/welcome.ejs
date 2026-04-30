@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,15 +17,17 @@
       justify-content: center;
       min-height: 100vh;
     }
+
     .container-box {
       width: 100%;
       max-width: 420px;
       background: white;
       padding: 2rem;
       border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
       text-align: center;
     }
+
     .avatar {
       width: 80px;
       height: 80px;
@@ -38,15 +41,18 @@
       font-size: 32px;
       color: #3b82f6;
     }
+
     h1 {
       font-weight: 700;
       margin-bottom: 8px;
     }
+
     .subtitle {
       color: #6b7280;
       margin-bottom: 1.5rem;
       font-size: 0.95rem;
     }
+
     .email-box {
       background: #f9fafb;
       border: 1px solid #e5e7eb;
@@ -57,47 +63,60 @@
       color: #374151;
     }
 
-    /* ---- الزر الرئيسي ---- */
+    /* ---- حاوية الأزرار الرئيسية (تجميع عمودي) ---- */
     .btn-main-wrap {
-      position: relative;
       display: flex;
-      justify-content: center;
-      margin-bottom: 0.5rem;
+      flex-direction: column;
+      gap: 12px;
+      /* تباعد موحد بين الأزرار */
+      margin-bottom: 1rem;
     }
 
+    /* ---- الزر الأساسي (خلفية متدرجة) ---- */
     .btn-main {
       display: block;
       width: 100%;
-      border-radius: 12px;
-      padding: 0.8rem;
-      padding-top: 1.25rem;
-      background: black;
-      color: white;
       border: none;
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      background: linear-gradient(145deg, #2563eb, #4f46e5);
+      color: white;
       font-weight: 600;
       font-size: 1rem;
       text-decoration: none;
       cursor: pointer;
       text-align: center;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+      transition: all 0.2s ease;
     }
+
     .btn-main:hover {
-      background: #1f2937;
+      background: linear-gradient(145deg, #1d4ed8, #4338ca);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3);
       color: white;
     }
 
+    /* ---- الزر الخارجي (مخطط) ---- */
     .btn-outline {
+      display: block;
       width: 100%;
       border-radius: 12px;
-      padding: 0.8rem;
+      padding: 0.9rem 1rem;
       background: transparent;
-      border: 1px solid #d1d5db;
+      border: 2px solid #d1d5db;
       color: #374151;
       font-weight: 600;
-      cursor: pointer;
       font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
     }
+
     .btn-outline:hover {
-      background: #f9fafb;
+      background: #f3f4f6;
+      border-color: #000000;
+      color: #4c07d5;
     }
 
     .footer {
@@ -107,42 +126,53 @@
     }
   </style>
 </head>
+
 <body>
-<div class="container-box">
-  <div class="avatar">
-    <i class="bi bi-person"></i>
-  </div>
-  <% if (user) { %>
-    <h1>مرحباً بعودتك</h1>
-    <div class="email-box">
-      <i class="bi bi-envelope"></i>
-      <%= user.email %>
+  <div class="container-box">
+    <div class="avatar">
+      <% if (user && user.profileImage) { %>
+        <img src="<%= user.profileImage %>" alt="الصورة الشخصية" width="80" height="80"
+          style="border-radius: 20px; object-fit: cover;">
+        <% } else { %>
+          <i class="bi bi-person"></i>
+          <% } %>
     </div>
+    <% if (user) { %>
+      <h1>مرحباً بعودتك</h1>
+      <div class="email-box">
+        <i class="bi bi-envelope"></i>
+        <%= user.email %>
+      </div>
 
-    <div class="btn-main-wrap">
-   
-      <a href="/profile" class="btn-main">الملف الشخصي</a>
-    </div> 
+      <div class="btn-main-wrap">
+        <!-- 🏠 زر العودة إلى لوحة التحكم -->
+        <a href="/home" class="btn-main" style="margin-bottom: 8px;">
+          <i class="bi bi-house-door ms-2"></i> لوحة التحكم
+        </a>
 
-    <form action="/logout" method="POST">
-      <button type="submit" class="btn-outline mt-2">
-        تسجيل الخروج
-      </button>
-    </form>
-  <% } else { %>
-    <h1>مرحباً بك</h1>
-    <div class="subtitle">قم بتسجيل الدخول أو إنشاء حساب</div>
-    <div class="btn-main-wrap">     
-      <a href="/login" class="btn-main">تسجيل الدخول</a>
-    </div>
- 
-    <a href="/signup" class="btn-outline mt-2" style="display:block; text-decoration:none; margin-top: 0.5rem;">
-      إنشاء حساب
-    </a>
-  <% } %>
-  <div class="footer">
-    Dev.Mustafa ❤️
+        <!-- <a href="/profile" class="btn-main">الملف الشخصي</a> -->
+      </div>
+
+      <form action="/logout" method="POST">
+        <button type="submit" class="btn-outline mt-2">
+          تسجيل الخروج
+        </button>
+      </form>
+      <% } else { %>
+        <h1>مرحباً بك</h1>
+        <div class="subtitle">قم بتسجيل الدخول أو إنشاء حساب</div>
+        <div class="btn-main-wrap">
+          <a href="/login" class="btn-main">تسجيل الدخول</a>
+        </div>
+
+        <a href="/signup" class="btn-outline mt-2" style="display:block; text-decoration:none; margin-top: 0.5rem;">
+          إنشاء حساب
+        </a>
+        <% } %>
+          <div class="footer">
+            Dev.Mustafa ❤️
+          </div>
   </div>
-</div>
 </body>
+
 </html>
